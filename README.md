@@ -117,13 +117,13 @@ curl -H 'X-API-Key: demo-key-a' 'http://localhost:8000/search?q=NevisWealth&type
       "email"
     ],
     "client": {
-      "id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+      "id": "848c3523-f992-4182-8b42-e6ab7d171405",
       "first_name": "John",
       "last_name": "Doe",
       "email": "john.doe@neviswealth.com",
       "description": "Retired entrepreneur with a conservative portfolio.",
       "social_links": [],
-      "created_at": "2026-12-20T11:39:17.236067Z"
+      "created_at": "2026-12-20T13:49:05.332558Z"
     }
   }
 ]
@@ -142,14 +142,14 @@ curl -H 'X-API-Key: demo-key-a' 'http://localhost:8000/search?q=address%20proof&
     "score": 0.11144446,
     "snippet": "Utility bill from Northern Power Ltd. Account holder John Doe, 12 Harbour Street, Edinburgh EH6 7AB. Electricity supplied 1 to 31 March 2026. Amount due 84.20 GBP by 15 April 2026.",
     "document": {
-      "id": "92f1db21-f8b5-49d5-a823-a3644338b74e",
-      "client_id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+      "id": "7650e637-b9ca-4c8a-b40b-a4e42d9033b4",
+      "client_id": "848c3523-f992-4182-8b42-e6ab7d171405",
       "title": "Electricity statement March",
-      "summary": "This is a utility bill from Northern Power Ltd for account holder John Doe at 12 Harbour Street, Edinburgh EH6 7AB. It covers electricity supplied from 1 to 31 March 2026, with 84.20 GBP due by 15 April 2026.",
-      "created_at": "2026-12-20T11:40:59.185591Z"
+      "summary": "This is a utility bill from Northern Power Ltd for the electricity account of John Doe.\n\n- Electricity supplied: 1 to 31 March 2026.\n- Amount due: 84.20 GBP.\n- Payment due by: 15 April 2026.\n- Account holder address: 12 Harbour Street, Edinburgh EH6 7AB.",
+      "created_at": "2026-12-20T13:49:18.633345Z"
     },
     "client": {
-      "id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+      "id": "848c3523-f992-4182-8b42-e6ab7d171405",
       "first_name": "John",
       "last_name": "Doe",
       "email": "john.doe@neviswealth.com"
@@ -228,8 +228,17 @@ uv run pytest -m integration    # real PostgreSQL, fake models
 uv run pytest -m live_llm       # real models, needs the key in .env
 ```
 
-For manual testing, import
-[the Postman collection](manual_tests/nevis.postman_collection.json) on an empty database.
+For a longer manual test, this loads two tenants, three clients and seven documents into the
+running API, then runs 17 searches against them:
+
+```bash
+uv run python -m manual_tests.run_scenario                 # load the data, then search
+uv run python -m manual_tests.run_scenario --search-only   # search again, add nothing
+```
+
+To send the same data by hand, import
+[the Postman collection](manual_tests/nevis.postman_collection.json) instead. Use one or the
+other on an empty database (`docker compose down -v` empties it and deletes all local data).
 
 To run the API without Docker: `docker compose up -d db qdrant`, `uv run alembic upgrade head`,
 then `uv run uvicorn --factory app.main:create_app --reload`.

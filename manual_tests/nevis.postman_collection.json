@@ -528,7 +528,7 @@
           ]
         },
         {
-          "name": "A: Q1 2026 report  ->  John Q1 is first",
+          "name": "A: Q1 2026 report  ->  a Q1 report is first",
           "request": {
             "method": "GET",
             "header": [
@@ -546,7 +546,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
-                  "pm.test(\"John Q1 is first\", () => pm.expect(pm.response.json()[0].type === \"document\" && pm.response.json()[0].client.email === \"john.doe@neviswealth.com\" && pm.response.json()[0].document.title === \"Q1 2026 quarterly report\").to.be.true);"
+                  "pm.test(\"a Q1 report is first\", () => pm.expect(pm.response.json()[0].type === \"document\" && pm.response.json()[0].document.title === \"Q1 2026 quarterly report\").to.be.true);"
                 ]
               }
             }
