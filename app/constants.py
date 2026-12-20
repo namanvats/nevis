@@ -32,3 +32,7 @@ MIN_COSINE_SIMILARITY: Final = -1.0
 # A chunk is only cut at a paragraph/sentence/word boundary that leaves it at least this full.
 # Without it, a heading followed by a blank line would become a tiny, context-free chunk.
 MIN_CHUNK_FILL_RATIO: Final = 0.5
+
+# The assignment asks for a short summary; without this, a long report yields dozens of points.
+# It is asked of the model, not enforced, so a long report can still get one or two more.
+SUMMARY_MAX_KEY_POINTS = 10
