@@ -1,0 +1,580 @@
+[
+  {
+    "check": "Citadel tenant finds only John Smith",
+    "tenant": "tenant-b",
+    "q": "citadel",
+    "type": "client",
+    "expect": {
+      "clients": [
+        "john@citadel.com"
+      ]
+    },
+    "passed": true,
+    "leaked": 0,
+    "results": [
+      {
+        "type": "client",
+        "score": 0.9,
+        "matched_fields": [
+          "email"
+        ],
+        "client": {
+          "id": "0d69fc91-6b66-4d20-9a7f-9f379d1ae814",
+          "first_name": "John",
+          "last_name": "Smith",
+          "email": "john@citadel.com",
+          "description": "Surgeon with an adventurous growth portfolio.",
+          "social_links": [],
+          "created_at": "2026-12-20T11:39:47.828537Z"
+        }
+      }
+    ]
+  },
+  {
+    "check": "Same search without a type filter",
+    "tenant": "tenant-b",
+    "q": "citadel",
+    "expect": {
+      "top_client": "john@citadel.com"
+    },
+    "passed": true,
+    "leaked": 0,
+    "results": [
+      {
+        "type": "client",
+        "score": 0.9,
+        "matched_fields": [
+          "email"
+        ],
+        "client": {
+          "id": "0d69fc91-6b66-4d20-9a7f-9f379d1ae814",
+          "first_name": "John",
+          "last_name": "Smith",
+          "email": "john@citadel.com",
+          "description": "Surgeon with an adventurous growth portfolio.",
+          "social_links": [],
+          "created_at": "2026-12-20T11:39:47.828537Z"
+        }
+      }
+    ]
+  },
+  {
+    "check": "Other tenant cannot find Citadel",
+    "tenant": "tenant-a",
+    "q": "citadel",
+    "expect": {
+      "empty": true
+    },
+    "passed": true,
+    "leaked": 0,
+    "results": []
+  },
+  {
+    "check": "Email domain finds John Doe",
+    "tenant": "tenant-a",
+    "q": "NevisWealth",
+    "expect": {
+      "top_client": "john.doe@neviswealth.com"
+    },
+    "passed": true,
+    "leaked": 0,
+    "results": [
+      {
+        "type": "client",
+        "score": 0.9,
+        "matched_fields": [
+          "email"
+        ],
+        "client": {
+          "id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "first_name": "John",
+          "last_name": "Doe",
+          "email": "john.doe@neviswealth.com",
+          "description": "Retired entrepreneur with a conservative portfolio.",
+          "social_links": [],
+          "created_at": "2026-12-20T11:39:17.236067Z"
+        }
+      }
+    ]
+  },
+  {
+    "check": "Citadel tenant sees nothing for Nevis",
+    "tenant": "tenant-b",
+    "q": "NevisWealth",
+    "expect": {
+      "empty": true
+    },
+    "passed": true,
+    "leaked": 0,
+    "results": []
+  },
+  {
+    "check": "Name search stays in tenant A",
+    "tenant": "tenant-a",
+    "q": "john",
+    "type": "client",
+    "expect": {
+      "clients": [
+        "john.doe@neviswealth.com"
+      ]
+    },
+    "passed": true,
+    "leaked": 0,
+    "results": [
+      {
+        "type": "client",
+        "score": 1.0,
+        "matched_fields": [
+          "first_name",
+          "full_name",
+          "email"
+        ],
+        "client": {
+          "id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "first_name": "John",
+          "last_name": "Doe",
+          "email": "john.doe@neviswealth.com",
+          "description": "Retired entrepreneur with a conservative portfolio.",
+          "social_links": [],
+          "created_at": "2026-12-20T11:39:17.236067Z"
+        }
+      }
+    ]
+  },
+  {
+    "check": "Name search stays in tenant B",
+    "tenant": "tenant-b",
+    "q": "john",
+    "type": "client",
+    "expect": {
+      "clients": [
+        "john@citadel.com"
+      ]
+    },
+    "passed": true,
+    "leaked": 0,
+    "results": [
+      {
+        "type": "client",
+        "score": 1.0,
+        "matched_fields": [
+          "first_name",
+          "full_name",
+          "email"
+        ],
+        "client": {
+          "id": "0d69fc91-6b66-4d20-9a7f-9f379d1ae814",
+          "first_name": "John",
+          "last_name": "Smith",
+          "email": "john@citadel.com",
+          "description": "Surgeon with an adventurous growth portfolio.",
+          "social_links": [],
+          "created_at": "2026-12-20T11:39:47.828537Z"
+        }
+      }
+    ]
+  },
+  {
+    "check": "Utility bill found by meaning",
+    "tenant": "tenant-a",
+    "q": "address proof",
+    "type": "document",
+    "expect": {
+      "top_document": {
+        "client": "john.doe@neviswealth.com",
+        "title": "Electricity statement March"
+      }
+    },
+    "passed": true,
+    "leaked": 0,
+    "results": [
+      {
+        "type": "document",
+        "score": 0.11144446,
+        "snippet": "Utility bill from Northern Power Ltd. Account holder John Doe, 12 Harbour Street, Edinburgh EH6 7AB. Electricity supplied 1 to 31 March 2026. Amount due 84.20 GBP by 15 April 2026.",
+        "document": {
+          "id": "92f1db21-f8b5-49d5-a823-a3644338b74e",
+          "client_id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "title": "Electricity statement March",
+          "summary": "This is a utility bill from Northern Power Ltd for account holder John Doe at 12 Harbour Street, Edinburgh EH6 7AB. It covers electricity supplied from 1 to 31 March 2026, with 84.20 GBP due by 15 April 2026.",
+          "created_at": "2026-12-20T11:40:59.185591Z"
+        },
+        "client": {
+          "id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "first_name": "John",
+          "last_name": "Doe",
+          "email": "john.doe@neviswealth.com"
+        }
+      }
+    ]
+  },
+  {
+    "check": "Tenant B gets its own bill",
+    "tenant": "tenant-b",
+    "q": "address proof",
+    "type": "document",
+    "expect": {
+      "top_document": {
+        "client": "john@citadel.com",
+        "title": "Gas bill February"
+      }
+    },
+    "passed": true,
+    "leaked": 0,
+    "results": [
+      {
+        "type": "document",
+        "score": 0.10902173,
+        "snippet": "Utility bill from Southern Gas plc. Customer John Smith, 8 Mill Lane, Cambridge CB1 2AD. Gas used in February 2026. Total to pay 112.75 GBP.",
+        "document": {
+          "id": "3c4a9581-88cc-4610-8ef4-edfc9e6dbbac",
+          "client_id": "0d69fc91-6b66-4d20-9a7f-9f379d1ae814",
+          "title": "Gas bill February",
+          "summary": "This is a utility bill from Southern Gas plc addressed to customer John Smith of 8 Mill Lane, Cambridge CB1 2AD. It covers gas usage in February 2026, with a total amount due of £112.75. The document contains no other dates, account details or payment deadlines.",
+          "created_at": "2026-12-20T11:42:17.475955Z"
+        },
+        "client": {
+          "id": "0d69fc91-6b66-4d20-9a7f-9f379d1ae814",
+          "first_name": "John",
+          "last_name": "Smith",
+          "email": "john@citadel.com"
+        }
+      }
+    ]
+  },
+  {
+    "check": "Passport found by meaning",
+    "tenant": "tenant-a",
+    "q": "identity document",
+    "type": "document",
+    "expect": {
+      "top_document": {
+        "client": "maria.rossi@example.com",
+        "title": "Passport copy"
+      }
+    },
+    "passed": true,
+    "leaked": 0,
+    "results": [
+      {
+        "type": "document",
+        "score": 0.26116866,
+        "snippet": "Certified copy of an Italian passport. Holder Maria Rossi, born 4 May 1984. Expires 18 September 2031.",
+        "document": {
+          "id": "f9d3a0ce-837e-4f95-8f41-9e96d8280f77",
+          "client_id": "0b5111ac-b46a-43d9-a0d6-f159b699c0ba",
+          "title": "Passport copy",
+          "summary": "This document is a certified copy of an Italian passport belonging to Maria Rossi, born 4 May 1984. The passport expires on 18 September 2031.",
+          "created_at": "2026-12-20T11:41:40.125577Z"
+        },
+        "client": {
+          "id": "0b5111ac-b46a-43d9-a0d6-f159b699c0ba",
+          "first_name": "Maria",
+          "last_name": "Rossi",
+          "email": "maria.rossi@example.com"
+        }
+      }
+    ]
+  },
+  {
+    "check": "Q1 search puts a Q1 report first",
+    "tenant": "tenant-a",
+    "q": "Q1 2026 report",
+    "type": "document",
+    "expect": {
+      "top_title": "Q1 2026 quarterly report"
+    },
+    "passed": true,
+    "leaked": 0,
+    "results": [
+      {
+        "type": "document",
+        "score": 0.74970436,
+        "snippet": "Q1 2026 quarterly report for Maria Rossi.\n\nOverview\nYour sustainable balanced portfolio returned 1.6% for the quarter and was worth 512,300 EUR at the end of March. Holdings exclude fossil fuel producers, weapons and tobacco.\n\nHoldings\n- Green government and supranational bonds: 40%.\n- Global sustainable equity: 45%.\n- Renewable infrastructure: 10%.\n- Cash: 5%.\n\nPersonal notes\nYou are considering borrowing against the portfolio to install solar panels and a heat pump at your studio, at an estimated cost of 38,000 EUR.",
+        "document": {
+          "id": "6043094d-0612-49cf-8c5c-6a05e85d8c0b",
+          "client_id": "0b5111ac-b46a-43d9-a0d6-f159b699c0ba",
+          "title": "Q1 2026 quarterly report",
+          "summary": "This is a Q1 2026 quarterly portfolio report for Maria Rossi, showing that her sustainable balanced portfolio returned 1.6% for the quarter and was worth 512,300 EUR at the end of March. Its holdings are 40% green government and supranational bonds, 45% global sustainable equity, 10% renewable infrastructure and 5% cash, excluding fossil fuel, weapons and tobacco. The report also notes that she is considering borrowing against the portfolio to fund solar panels and a heat pump at her studio, estimated at 38,000 EUR.",
+          "created_at": "2026-12-20T11:43:55.738396Z"
+        },
+        "client": {
+          "id": "0b5111ac-b46a-43d9-a0d6-f159b699c0ba",
+          "first_name": "Maria",
+          "last_name": "Rossi",
+          "email": "maria.rossi@example.com"
+        }
+      },
+      {
+        "type": "document",
+        "score": 0.73423773,
+        "snippet": "trusts, and to model the effect of the gift on your retirement income before anything is signed.\n\nOutlook and next steps\nWe expect policy rates to fall slowly over the rest of the year. We will keep the duration of the bond holdings moderate and review the cash position in May. The next report will cover the period to 30 June 2026.",
+        "document": {
+          "id": "ca6ec0eb-9e7f-4ef0-87e6-2d42605fd38d",
+          "client_id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "title": "Q1 2026 quarterly report",
+          "summary": "This is a Q1 2026 quarterly investment report prepared for John Doe. It shows the portfolio returned 2.1% in the three months to 31 March 2026, ahead of the 1.8% benchmark, and its value rose from £2,410,000 to £2,455,600 after a £5,000 withdrawal. The report also notes a cautious risk profile that was left unchanged, a management fee of £3,650, and a planned education trust for his grandchildren with an initial contribution of about £150,000.",
+          "created_at": "2026-12-20T11:43:01.448444Z"
+        },
+        "client": {
+          "id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "first_name": "John",
+          "last_name": "Doe",
+          "email": "john.doe@neviswealth.com"
+        }
+      },
+      {
+        "type": "document",
+        "score": 0.29531333,
+        "snippet": "all committed on a single day. We will also consider a forward contract to fix the exchange rate.\n\nLooking ahead\nWe remain cautious about share valuations after the rally. We intend to hold the current mix and to revisit it once the property proceeds arrive. The third quarter report will follow in October 2026.",
+        "document": {
+          "id": "f772f5f8-5190-444d-96ff-2db861b277dc",
+          "client_id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "title": "Q2 2026 quarterly report",
+          "summary": "This is a Q2 2026 quarterly investment report prepared for John Doe, covering 1 April to 30 June 2026. The portfolio gained 0.9% against a benchmark return of 1.3%, ending at 2,468,900 GBP, with bond income meeting his stated annual requirement of 70,000 GBP. The report also notes a planned sale of a Lisbon holiday apartment expected to bring about 420,000 EUR, with completion likely in autumn 2026.",
+          "created_at": "2026-12-20T11:43:36.805080Z"
+        },
+        "client": {
+          "id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "first_name": "John",
+          "last_name": "Doe",
+          "email": "john.doe@neviswealth.com"
+        }
+      },
+      {
+        "type": "document",
+        "score": 0.22366758,
+        "snippet": "Utility bill from Northern Power Ltd. Account holder John Doe, 12 Harbour Street, Edinburgh EH6 7AB. Electricity supplied 1 to 31 March 2026. Amount due 84.20 GBP by 15 April 2026.",
+        "document": {
+          "id": "92f1db21-f8b5-49d5-a823-a3644338b74e",
+          "client_id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "title": "Electricity statement March",
+          "summary": "This is a utility bill from Northern Power Ltd for account holder John Doe at 12 Harbour Street, Edinburgh EH6 7AB. It covers electricity supplied from 1 to 31 March 2026, with 84.20 GBP due by 15 April 2026.",
+          "created_at": "2026-12-20T11:40:59.185591Z"
+        },
+        "client": {
+          "id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "first_name": "John",
+          "last_name": "Doe",
+          "email": "john.doe@neviswealth.com"
+        }
+      }
+    ]
+  },
+  {
+    "check": "Q2 search puts the Q2 report first",
+    "tenant": "tenant-a",
+    "q": "Q2 2026 report",
+    "type": "document",
+    "expect": {
+      "top_document": {
+        "client": "john.doe@neviswealth.com",
+        "title": "Q2 2026 quarterly report"
+      }
+    },
+    "passed": true,
+    "leaked": 0,
+    "results": [
+      {
+        "type": "document",
+        "score": 0.6961182,
+        "snippet": "all committed on a single day. We will also consider a forward contract to fix the exchange rate.\n\nLooking ahead\nWe remain cautious about share valuations after the rally. We intend to hold the current mix and to revisit it once the property proceeds arrive. The third quarter report will follow in October 2026.",
+        "document": {
+          "id": "f772f5f8-5190-444d-96ff-2db861b277dc",
+          "client_id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "title": "Q2 2026 quarterly report",
+          "summary": "This is a Q2 2026 quarterly investment report prepared for John Doe, covering 1 April to 30 June 2026. The portfolio gained 0.9% against a benchmark return of 1.3%, ending at 2,468,900 GBP, with bond income meeting his stated annual requirement of 70,000 GBP. The report also notes a planned sale of a Lisbon holiday apartment expected to bring about 420,000 EUR, with completion likely in autumn 2026.",
+          "created_at": "2026-12-20T11:43:36.805080Z"
+        },
+        "client": {
+          "id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "first_name": "John",
+          "last_name": "Doe",
+          "email": "john.doe@neviswealth.com"
+        }
+      },
+      {
+        "type": "document",
+        "score": 0.32209682,
+        "snippet": "trusts, and to model the effect of the gift on your retirement income before anything is signed.\n\nOutlook and next steps\nWe expect policy rates to fall slowly over the rest of the year. We will keep the duration of the bond holdings moderate and review the cash position in May. The next report will cover the period to 30 June 2026.",
+        "document": {
+          "id": "ca6ec0eb-9e7f-4ef0-87e6-2d42605fd38d",
+          "client_id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "title": "Q1 2026 quarterly report",
+          "summary": "This is a Q1 2026 quarterly investment report prepared for John Doe. It shows the portfolio returned 2.1% in the three months to 31 March 2026, ahead of the 1.8% benchmark, and its value rose from £2,410,000 to £2,455,600 after a £5,000 withdrawal. The report also notes a cautious risk profile that was left unchanged, a management fee of £3,650, and a planned education trust for his grandchildren with an initial contribution of about £150,000.",
+          "created_at": "2026-12-20T11:43:01.448444Z"
+        },
+        "client": {
+          "id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "first_name": "John",
+          "last_name": "Doe",
+          "email": "john.doe@neviswealth.com"
+        }
+      },
+      {
+        "type": "document",
+        "score": 0.28241014,
+        "snippet": "Q1 2026 quarterly report for Maria Rossi.\n\nOverview\nYour sustainable balanced portfolio returned 1.6% for the quarter and was worth 512,300 EUR at the end of March. Holdings exclude fossil fuel producers, weapons and tobacco.\n\nHoldings\n- Green government and supranational bonds: 40%.\n- Global sustainable equity: 45%.\n- Renewable infrastructure: 10%.\n- Cash: 5%.\n\nPersonal notes\nYou are considering borrowing against the portfolio to install solar panels and a heat pump at your studio, at an estimated cost of 38,000 EUR.",
+        "document": {
+          "id": "6043094d-0612-49cf-8c5c-6a05e85d8c0b",
+          "client_id": "0b5111ac-b46a-43d9-a0d6-f159b699c0ba",
+          "title": "Q1 2026 quarterly report",
+          "summary": "This is a Q1 2026 quarterly portfolio report for Maria Rossi, showing that her sustainable balanced portfolio returned 1.6% for the quarter and was worth 512,300 EUR at the end of March. Its holdings are 40% green government and supranational bonds, 45% global sustainable equity, 10% renewable infrastructure and 5% cash, excluding fossil fuel, weapons and tobacco. The report also notes that she is considering borrowing against the portfolio to fund solar panels and a heat pump at her studio, estimated at 38,000 EUR.",
+          "created_at": "2026-12-20T11:43:55.738396Z"
+        },
+        "client": {
+          "id": "0b5111ac-b46a-43d9-a0d6-f159b699c0ba",
+          "first_name": "Maria",
+          "last_name": "Rossi",
+          "email": "maria.rossi@example.com"
+        }
+      },
+      {
+        "type": "document",
+        "score": 0.16571836,
+        "snippet": "Utility bill from Northern Power Ltd. Account holder John Doe, 12 Harbour Street, Edinburgh EH6 7AB. Electricity supplied 1 to 31 March 2026. Amount due 84.20 GBP by 15 April 2026.",
+        "document": {
+          "id": "92f1db21-f8b5-49d5-a823-a3644338b74e",
+          "client_id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "title": "Electricity statement March",
+          "summary": "This is a utility bill from Northern Power Ltd for account holder John Doe at 12 Harbour Street, Edinburgh EH6 7AB. It covers electricity supplied from 1 to 31 March 2026, with 84.20 GBP due by 15 April 2026.",
+          "created_at": "2026-12-20T11:40:59.185591Z"
+        },
+        "client": {
+          "id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "first_name": "John",
+          "last_name": "Doe",
+          "email": "john.doe@neviswealth.com"
+        }
+      }
+    ]
+  },
+  {
+    "check": "Detail deep inside the large Q1 report",
+    "tenant": "tenant-a",
+    "q": "saving for grandchildren's education",
+    "type": "document",
+    "expect": {
+      "top_document": {
+        "client": "john.doe@neviswealth.com",
+        "title": "Q1 2026 quarterly report",
+        "snippet_contains": "education trust"
+      }
+    },
+    "passed": true,
+    "leaked": 0,
+    "results": [
+      {
+        "type": "document",
+        "score": 0.6619534,
+        "snippet": "the money market fund, 22,250 GBP at a price of 105.95, as part of routine cash management.\nEntry 190, 04 March 2026: sold the health fund, 13,000 GBP at a price of 123.65, to keep the agreed allocation.\n\nNotes from our meeting on 18 March\nYou told us that you would like to set up an education trust for your two grandchildren, with an initial contribution of about 150,000 GBP and further gifts each year until they reach university age. We agreed to introduce you to a solicitor who specialises in trusts, and to model the effect of the gift on your retirement income before anything is signed.",
+        "document": {
+          "id": "ca6ec0eb-9e7f-4ef0-87e6-2d42605fd38d",
+          "client_id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "title": "Q1 2026 quarterly report",
+          "summary": "This is a Q1 2026 quarterly investment report prepared for John Doe. It shows the portfolio returned 2.1% in the three months to 31 March 2026, ahead of the 1.8% benchmark, and its value rose from £2,410,000 to £2,455,600 after a £5,000 withdrawal. The report also notes a cautious risk profile that was left unchanged, a management fee of £3,650, and a planned education trust for his grandchildren with an initial contribution of about £150,000.",
+          "created_at": "2026-12-20T11:43:01.448444Z"
+        },
+        "client": {
+          "id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "first_name": "John",
+          "last_name": "Doe",
+          "email": "john.doe@neviswealth.com"
+        }
+      }
+    ]
+  },
+  {
+    "check": "Detail deep inside the large Q2 report",
+    "tenant": "tenant-a",
+    "q": "selling a property abroad",
+    "type": "document",
+    "expect": {
+      "top_document": {
+        "client": "john.doe@neviswealth.com",
+        "title": "Q2 2026 quarterly report",
+        "snippet_contains": "Lisbon"
+      }
+    },
+    "passed": true,
+    "leaked": 0,
+    "results": [
+      {
+        "type": "document",
+        "score": 0.40475324,
+        "snippet": "on the world tracker, 12,750 GBP at a price of 117.73, on the investment committee's advice.\n\nProperty sale discussed on 11 June\nYou have decided to sell the holiday apartment you own in Lisbon. The agent expects about 420,000 EUR, with completion likely in the autumn. You asked how the proceeds should be invested and what tax would be due in Portugal and the United Kingdom. We will obtain advice on the double taxation position and propose a phased investment plan so that the money is not all committed on a single day. We will also consider a forward contract to fix the exchange rate.",
+        "document": {
+          "id": "f772f5f8-5190-444d-96ff-2db861b277dc",
+          "client_id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "title": "Q2 2026 quarterly report",
+          "summary": "This is a Q2 2026 quarterly investment report prepared for John Doe, covering 1 April to 30 June 2026. The portfolio gained 0.9% against a benchmark return of 1.3%, ending at 2,468,900 GBP, with bond income meeting his stated annual requirement of 70,000 GBP. The report also notes a planned sale of a Lisbon holiday apartment expected to bring about 420,000 EUR, with completion likely in autumn 2026.",
+          "created_at": "2026-12-20T11:43:36.805080Z"
+        },
+        "client": {
+          "id": "5853869b-bf74-4f1b-8d9b-b9a068096e70",
+          "first_name": "John",
+          "last_name": "Doe",
+          "email": "john.doe@neviswealth.com"
+        }
+      }
+    ]
+  },
+  {
+    "check": "Tenant B's detail is invisible to A",
+    "tenant": "tenant-a",
+    "q": "charity for heart research",
+    "type": "document",
+    "expect": {
+      "without_snippet": "cardiac"
+    },
+    "passed": true,
+    "leaked": 0,
+    "results": []
+  },
+  {
+    "check": "Tenant B finds its own detail",
+    "tenant": "tenant-b",
+    "q": "charity for heart research",
+    "type": "document",
+    "expect": {
+      "top_document": {
+        "client": "john@citadel.com",
+        "title": "Q1 2026 quarterly report",
+        "snippet_contains": "cardiac"
+      }
+    },
+    "passed": true,
+    "leaked": 0,
+    "results": [
+      {
+        "type": "document",
+        "score": 0.44227868,
+        "snippet": "received a dividend on the 2028 gilt, 10,250 GBP at a price of 117.98, after a coupon payment.\nEntry 190, 15 January 2026: received interest on the index linked fund, 9,000 GBP at a price of 126.42, as part of routine cash management.\n\nConversation on 24 March\nYou would like to establish a charitable foundation to support cardiac research, starting with 100,000 GBP next year. We will compare a registered charity with a donor advised fund and report back on running costs.\n\nNext quarter\nWe will keep the equity allocation high and watch the concentration in technology. The next review is due in July 2026.",
+        "document": {
+          "id": "bf5fd7b7-ac6a-4949-a764-2ff5342d2aea",
+          "client_id": "0d69fc91-6b66-4d20-9a7f-9f379d1ae814",
+          "title": "Q1 2026 quarterly report",
+          "summary": "This is a Q1 2026 quarterly portfolio report for John Smith, showing his growth portfolio rose 4.7% from January to March 2026 (against a 3.9% benchmark) to a value of 865,000 GBP on 31 March, with fees of 2,480 GBP for the quarter. The report also covers the fund allocation, a 190-entry transaction ledger, and a March discussion about establishing a charitable foundation with 100,000 GBP next year, with the next review due in July 2026.",
+          "created_at": "2026-12-20T11:44:14.677177Z"
+        },
+        "client": {
+          "id": "0d69fc91-6b66-4d20-9a7f-9f379d1ae814",
+          "first_name": "John",
+          "last_name": "Smith",
+          "email": "john@citadel.com"
+        }
+      }
+    ]
+  },
+  {
+    "check": "Unrelated query returns nothing",
+    "tenant": "tenant-a",
+    "q": "pizza recipe",
+    "expect": {
+      "empty": true
+    },
+    "passed": true,
+    "leaked": 0,
+    "results": []
+  }
+]
