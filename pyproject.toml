@@ -1,0 +1,64 @@
+[project]
+name = "nevis-wealth-search"
+version = "1.0.0"
+description = "Tenant-isolated search over wealth-management clients and their documents"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "fastapi>=0.168.3",
+    "openai>=3.74.1",
+    "pydantic-settings>=2.16.4",
+    "pydantic[email]>=2.14.4",
+    "qdrant-client>=1.20.1",
+    "sqlalchemy[asyncio]>=2.1.10",
+    "uvicorn>=0.58.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W",  # pycodestyle, pyflakes
+    "I",            # import order
+    "UP",           # modern syntax
+    "B",            # bugbear
+    "SIM",          # simplifications
+    "ASYNC",        # blocking calls in async code
+    "ANN",          # full type hints
+    "RUF",
+    "PLR2004",      # magic numbers: limits belong in app/config.py or app/constants.py
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR2004"]  # literal expected values are what make a test readable
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+pythonpath = ["."]
+# The default run needs no infrastructure and no network. An explicit -m overrides this.
+addopts = "-m 'not integration and not live_llm'"
+filterwarnings = [
+    # Expected: the in-process Qdrant used by the tests has no payload indexes.
+    "ignore:Payload indexes have no effect:UserWarning",
+]
+markers = [
+    "integration: needs the Postgres from docker compose",
+    "live_llm: calls the real LLM provider and needs OPENROUTER_API_KEY",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.8",
+]
