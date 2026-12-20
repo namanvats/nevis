@@ -1,0 +1,53 @@
+{
+  "tenant-a": [
+    {
+      "client": {
+        "first_name": "John",
+        "last_name": "Doe",
+        "email": "john.doe@neviswealth.com",
+        "description": "Retired entrepreneur with a conservative portfolio, planning his estate.",
+        "social_links": ["https://www.linkedin.com/in/john-doe-example"]
+      },
+      "documents": [
+        {
+          "title": "Electricity statement March",
+          "content": "Utility bill issued by Northern Power Ltd for the supply of electricity.\n\nAccount holder: John Doe. Service address: 12 Harbour Street, Edinburgh EH6 7AB.\n\nBilling period: 1 March to 31 March 2026. Amount due: 84.20 GBP, payable by direct debit on 15 April 2026."
+        },
+        {
+          "title": "Portfolio review Q1",
+          "content": "Quarterly investment review for John Doe.\n\nThe portfolio returned 2.1% against a benchmark of 1.8%. Allocation is 60% government bonds, 30% global equities and 10% cash.\n\nRecommendation: shorten bond duration and keep the equity allocation unchanged until the next review."
+        }
+      ]
+    },
+    {
+      "client": {
+        "first_name": "Maria",
+        "last_name": "Rossi",
+        "email": "maria.rossi@example.com",
+        "description": "Architect, interested in sustainable investing."
+      },
+      "documents": [
+        {
+          "title": "Passport copy",
+          "content": "Certified copy of an Italian passport.\n\nHolder: Maria Rossi. Date of birth: 4 May 1984. Date of expiry: 18 September 2031. The copy was certified by a notary on 2 February 2026."
+        }
+      ]
+    }
+  ],
+  "tenant-b": [
+    {
+      "client": {
+        "first_name": "Peter",
+        "last_name": "Novak",
+        "email": "peter.novak@example.org",
+        "description": "Surgeon, first-time investor with a high risk tolerance."
+      },
+      "documents": [
+        {
+          "title": "Rental agreement",
+          "content": "Residential tenancy agreement between Elm Estates and Peter Novak.\n\nThe tenant rents the flat at 8 Mill Lane, Cambridge CB1 2AD as the main residence from 1 January 2026 for twelve months. Monthly rent: 1,450 GBP."
+        }
+      ]
+    }
+  ]
+}
